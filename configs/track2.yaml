@@ -1,0 +1,95 @@
+project:
+  name: stock-xai-advisor
+  track: track2
+
+cohort:
+  tickers:
+    - AAPL
+    - MSFT
+    - NVDA
+    - GOOG
+    - META
+    - AMZN
+    - TSLA
+    - DIS
+    - WMT
+    - JPM
+    - V
+    - JNJ
+    - XOM
+  dataset_symbol_aliases:
+    FB: META
+    GOOGL: GOOG
+  query_aliases:
+    apple: AAPL
+    aapl: AAPL
+    microsoft: MSFT
+    msft: MSFT
+    nvidia: NVDA
+    nvda: NVDA
+    alphabet: GOOG
+    google: GOOG
+    goog: GOOG
+    googl: GOOG
+    meta: META
+    facebook: META
+    fb: META
+    amazon: AMZN
+    amzn: AMZN
+    tesla: TSLA
+    tsla: TSLA
+    disney: DIS
+    walt disney: DIS
+    dis: DIS
+    walmart: WMT
+    wmt: WMT
+    jpmorgan: JPM
+    jp morgan: JPM
+    jpmorgan chase: JPM
+    chase: JPM
+    jpm: JPM
+    visa: V
+    johnson & johnson: JNJ
+    johnson and johnson: JNJ
+    jnj: JNJ
+    exxon: XOM
+    exxonmobil: XOM
+    exxon mobil: XOM
+    xom: XOM
+
+temporal:
+  exchange: XNYS
+  market_timezone: America/New_York
+  date_only_policy: shift_to_next_trading_day
+  price_warmup_start: "2018-09-01"
+  feature_start_date: "2019-01-02"
+  train_end_date: "2023-12-31"
+  val_end_date: "2024-12-31"
+  test_end_date: "2025-12-31"
+  lookback_window: 30
+  horizons: [1, 5]
+  acl18_deadzone_threshold: 0.005
+  max_news_per_ticker_day: 25
+  max_tweets_per_ticker_day: 40
+
+encoders:
+  finbert_model: ProsusAI/finbert
+  embedding_pca_dims: 16
+  finbert_batch_size: 256
+  finbert_max_length: 128
+
+llm:
+  provider: ollama
+  ollama_base_url: http://127.0.0.1:11434
+  ollama_model: qwen2.5:3b
+  temperature: 0.0
+  timeout_seconds: 60.0
+
+paths:
+  raw_prices: data/raw/prices/cohort_ohlcv.parquet
+  raw_news: data/raw/news/fnspid_cohort.parquet
+  raw_tweets: data/raw/tweets/tweets_cohort.parquet
+  processed_table: data/processed/track2_daily_table.parquet
+  scalers_and_pca: data/processed/scalers_and_pca.joblib
+  phase1_manifest: data/processed/phase1_manifest.json
+  glossary: data/glossary/glossary.json

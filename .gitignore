@@ -1,0 +1,29 @@
+# Python / environments
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Secrets & local env
+.env
+
+# Large raw/processed data & trained artifacts
+data/raw/
+data/processed/
+data/glossary/*.faiss
+data/glossary/*.index
+models/artifacts/
+logs/
+
+# Keep curated glossary tracked
+!data/glossary/glossary.json
+
+# OS & Office temporary files
+~$*
+Thumbs.db
+.DS_Store

@@ -1,0 +1,188 @@
+[
+  {
+    "id": "log_ret_1d",
+    "term": "1-Day Log Return",
+    "related_features": ["log_ret_1d"],
+    "definition": "The natural logarithm of the ratio between today's adjusted close price and the previous trading day's close price, capturing single-day percentage momentum symmetrically."
+  },
+  {
+    "id": "log_ret_5d",
+    "term": "5-Day Log Return",
+    "related_features": ["log_ret_5d"],
+    "definition": "The cumulative logarithmic return over the trailing five trading days (roughly one market week), reflecting short-term swing momentum."
+  },
+  {
+    "id": "hl_range_pct",
+    "term": "Intraday High-Low Range",
+    "related_features": ["hl_range_pct"],
+    "definition": "The daily price spread (High minus Low) divided by the Close price, measuring intraday trading volatility and price dispersion."
+  },
+  {
+    "id": "oc_ret_pct",
+    "term": "Open-to-Close Return",
+    "related_features": ["oc_ret_pct"],
+    "definition": "The percentage return from the market open to the market close on the same session, isolating intraday buying or selling pressure from overnight gaps."
+  },
+  {
+    "id": "vol_log_chg",
+    "term": "Volume Log Change",
+    "related_features": ["vol_log_chg"],
+    "definition": "The day-over-day logarithmic change in share trading volume, indicating sudden surges or contractions in market participation."
+  },
+  {
+    "id": "vol_zscore_20d",
+    "term": "20-Day Volume Z-Score",
+    "related_features": ["vol_zscore_20d"],
+    "definition": "How many standard deviations today's trading volume sits above or below its trailing 20-day average, highlighting unusual institutional or retail activity."
+  },
+  {
+    "id": "rsi_14",
+    "term": "Relative Strength Index (RSI-14)",
+    "related_features": ["rsi_14"],
+    "definition": "A 14-day momentum oscillator scaled from 0 to 100 comparing average recent gains to average losses; readings above 70 often signal overbought conditions and below 30 oversold conditions."
+  },
+  {
+    "id": "macd_norm",
+    "term": "Normalized MACD Line",
+    "related_features": ["macd_norm"],
+    "definition": "The difference between the 12-day and 26-day exponential moving averages divided by the current close price, making trend-following momentum comparable across stocks and time."
+  },
+  {
+    "id": "macd_signal_norm",
+    "term": "Normalized MACD Signal Line",
+    "related_features": ["macd_signal_norm"],
+    "definition": "A 9-day exponential moving average of the normalized MACD line used to identify trend shifts and momentum crossovers."
+  },
+  {
+    "id": "macd_diff_norm",
+    "term": "Normalized MACD Histogram",
+    "related_features": ["macd_diff_norm"],
+    "definition": "The spread between the MACD line and its signal line divided by price; positive values indicate accelerating upward momentum while negative values reflect weakening or bearish momentum."
+  },
+  {
+    "id": "bb_pct_b",
+    "term": "Bollinger Band %B",
+    "related_features": ["bb_pct_b"],
+    "definition": "Indicates where the closing price sits relative to the 20-day Bollinger Bands: 1.0 equals the upper band, 0.5 the middle 20-day average, and 0.0 the lower band."
+  },
+  {
+    "id": "bb_width",
+    "term": "Bollinger Band Width",
+    "related_features": ["bb_width"],
+    "definition": "The normalized distance between the upper and lower 20-day Bollinger Bands, measuring volatility expansion versus quiet consolidation (a squeeze)."
+  },
+  {
+    "id": "atr_14_pct",
+    "term": "Average True Range Percentage (ATR-14%)",
+    "related_features": ["atr_14_pct"],
+    "definition": "A 14-day moving average of true daily price range (including overnight gaps) expressed as a fraction of the closing price to quantify normalized price risk."
+  },
+  {
+    "id": "obv_roc_5d",
+    "term": "5-Day On-Balance Volume Rate of Change",
+    "related_features": ["obv_roc_5d"],
+    "definition": "The 5-day percentage change in On-Balance Volume (cumulative volume signed by daily price direction), tracking whether volume is flowing into or out of a stock."
+  },
+  {
+    "id": "sma_10_dist",
+    "term": "Distance from 10-Day SMA",
+    "related_features": ["sma_10_dist"],
+    "definition": "The relative percentage gap between the current close and its 10-day simple moving average, measuring short-term extension or mean-reversion tension."
+  },
+  {
+    "id": "sma_30_dist",
+    "term": "Distance from 30-Day SMA",
+    "related_features": ["sma_30_dist"],
+    "definition": "The relative percentage gap between the current close and its 30-day simple moving average, capturing medium-term trend positioning."
+  },
+  {
+    "id": "realized_vol_10d",
+    "term": "10-Day Realized Volatility",
+    "related_features": ["realized_vol_10d"],
+    "definition": "The rolling 10-trading-day sample standard deviation of daily log returns, reflecting recent return turbulence."
+  },
+  {
+    "id": "news_sent_net_mean",
+    "term": "Daily Mean News Net Sentiment",
+    "related_features": ["news_sent_net_mean", "news_sent_pos_mean", "news_sent_neg_mean"],
+    "definition": "The average FinBERT positive-minus-negative probability across financial news articles published before the 16:00 ET market close for the target session."
+  },
+  {
+    "id": "news_sent_dispersion",
+    "term": "News Sentiment Extremes & Dispersion",
+    "related_features": ["news_sent_net_max", "news_sent_net_min", "news_sent_net_std"],
+    "definition": "The most bullish, most bearish, and standard deviation of FinBERT net sentiment across a day's news articles, capturing consensus versus conflicting headlines."
+  },
+  {
+    "id": "news_volume",
+    "term": "News Volume & Coverage Flag",
+    "related_features": ["news_log1p_count", "news_has_modality"],
+    "definition": "Log-transformed count of eligible pre-close news articles and a binary flag showing whether news coverage existed for that ticker-session."
+  },
+  {
+    "id": "tweet_sent_net_mean",
+    "term": "Daily Mean Social Net Sentiment",
+    "related_features": ["tweet_sent_net_mean", "tweet_sent_pos_mean", "tweet_sent_neg_mean"],
+    "definition": "The average FinBERT positive-minus-negative sentiment across anonymized, spam-filtered cashtag social posts aligned strictly prior to market close."
+  },
+  {
+    "id": "tweet_sent_dispersion",
+    "term": "Social Sentiment Extremes & Dispersion",
+    "related_features": ["tweet_sent_net_max", "tweet_sent_net_min", "tweet_sent_net_std"],
+    "definition": "The upper/lower bounds and spread of FinBERT sentiment across social posts for a trading session, indicating retail polarization."
+  },
+  {
+    "id": "tweet_volume",
+    "term": "Social Post Volume & Coverage Flag",
+    "related_features": ["tweet_log1p_count", "tweet_has_modality"],
+    "definition": "Log-transformed count of eligible anonymized social posts and a binary indicator showing whether social data was available for that session."
+  },
+  {
+    "id": "finbert",
+    "term": "FinBERT Semantic Representation",
+    "related_features": ["news_pca_", "tweet_pca_"],
+    "definition": "A BERT language model pretrained on financial text (ProsusAI/finbert) whose 768-dimensional [CLS] semantic embeddings are compressed via train-only PCA into compact daily factors."
+  },
+  {
+    "id": "lookahead_alignment",
+    "term": "Strict Pre-Close Temporal Alignment",
+    "related_features": ["session_date"],
+    "definition": "An anti-leakage rule assigning any news or social item published at or after 16:00 ET (or lacking intraday timestamps) to the next NYSE trading session."
+  },
+  {
+    "id": "shap",
+    "term": "SHAP (Shapley Additive Explanations)",
+    "related_features": ["shap"],
+    "definition": "A game-theoretic post-hoc explainability method quantifying each input feature's additive contribution toward pushing a prediction above or below the baseline."
+  },
+  {
+    "id": "integrated_gradients",
+    "term": "Integrated Gradients",
+    "related_features": ["integrated_gradients"],
+    "definition": "An axiomatic neural attribution technique that integrates model output gradients along a straight-line path from a neutral baseline to the observed input."
+  },
+  {
+    "id": "gmu_attention",
+    "term": "Gated Multimodal Unit (GMU)",
+    "related_features": ["gmu"],
+    "definition": "A neural fusion gate that dynamically weights price, news, and social latent representations per sample so noisy modalities can be down-weighted."
+  },
+  {
+    "id": "mcc",
+    "term": "Matthews Correlation Coefficient (MCC)",
+    "related_features": ["mcc"],
+    "definition": "A balanced classification metric ranging from -1 to +1 that accounts for all four confusion matrix quadrants and avoids misleading scores under directional drift."
+  },
+  {
+    "id": "sharpe_ratio",
+    "term": "Annualized Sharpe Ratio",
+    "related_features": ["sharpe_ratio"],
+    "definition": "Risk-adjusted return calculated as annualized excess strategy return divided by annualized return volatility, evaluated net of assumed transaction costs."
+  },
+  {
+    "id": "max_drawdown",
+    "term": "Maximum Drawdown",
+    "related_features": ["max_drawdown"],
+    "definition": "The largest peak-to-trough percentage decline in portfolio equity over a backtest period, measuring worst-case downside risk."
+  }
+]
